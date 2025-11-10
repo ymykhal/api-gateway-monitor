@@ -36,8 +36,7 @@ Designed as a **backend / DevOps engineering demo**, it focuses on system reliab
 
 ## 🧱 Architecture
 
-
-
+`````
 src/
 ├─ config/ → env + TypeORM config
 ├─ services/ → service registry (CRUD)
@@ -50,14 +49,13 @@ src/
 │ └─ monitoring.controller.ts
 └─ app.module.ts
 
-
 **Core entities**
 
 | Table | Fields (main) |
 |-------|----------------|
 | `services` | id · name · baseUrl · isActive · lastCheckedAt · lastStatus |
 | `check_logs` | id · serviceId · checkedAt · responseTimeMs · status · errorMessage |
-
+`````
 ---
 
 ## 🧮 Features
@@ -83,7 +81,7 @@ DB_PORT=5432
 DB_USER=postgres
 DB_PASS=postgres
 DB_NAME=api_monitor
-
+```
 2️⃣ Launch
 docker compose up --build
 
@@ -106,18 +104,23 @@ You’ll immediately see populated uptime stats under /monitoring/summary.
   <img src="docs/screenshots/swagger-summary.png" width="850" alt="Swagger summary endpoint" />
 </p>
 
-> The `/monitoring/summary` endpoint lists uptime, latency, and health status for each monitored API.
+The `/monitoring/summary` endpoint lists uptime, latency, and health status for each monitored API.
 
 ---
 
-🔍 Key Endpoints
-Method	Path	Description
-GET /services	List registered APIs
-🛈 See /monitoring/summary for uptime overview	
-POST /services	Register a new service	
-POST /monitoring/ping/:id	Manually trigger a health check	
-GET /monitoring/summary	Aggregated uptime & latency stats (last 24h)	
-🧾 Example Summary Output
+### 🔍 Key Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/services` | List registered APIs <br> 🛈 *See `/monitoring/summary` for uptime overview* |
+| `POST` | `/services` | Register a new service |
+| `POST` | `/monitoring/ping/:id` | Manually trigger a health check |
+| **`GET`** | **`/monitoring/summary`** | Aggregated uptime & latency stats *(last 24 h)* |
+
+---
+### 🧾 Example Summary Output
+
+```json
 [
   {
     "serviceId": 1,
@@ -140,7 +143,7 @@ GET /monitoring/summary	Aggregated uptime & latency stats (last 24h)
     "uptimePercentLast24h": 33.3
   }
 ]
-
+```
 ---
 
 ### 🖼️ Monitoring Summary Example
@@ -173,6 +176,8 @@ WebSocket push of latest health status
 Lightweight Angular/React dashboard consuming /monitoring/summary
 
 Export to Prometheus / Grafana integration
+
+---
 
 🪶 Credits
 
