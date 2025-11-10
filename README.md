@@ -186,4 +186,4 @@ Built by Yuriy Mykhalchuk
 
 A demonstration of calm architecture, reliable systems, and measurable uptime.
 
-<p align="center"> © 2025 <a href="https://alturacodeworks.com">Altura Codeworks</a> · <a href="https://github.com/ymykhal">github.com/ymykhal</a> · <a href="https://www.upwork.com/agencies/alturacodeworks/">Upwork Agency</a> </p> ```
+<p align="center"> © 2025 <a href="https://alturacodeworks.com">Altura Codeworks</a> · <a href="https://github.com/ymykhal">github.com/ymykhal</a> · <a href="https://www.upwork.com/agencies/alturacodeworks/">Upwork Agency</a> </p>
